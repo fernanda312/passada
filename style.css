@@ -220,14 +220,14 @@ input::placeholder{color:#fff;opacity:.85}
 @media(max-width:760px){.duo video{height:420px}.mini{flex-basis:176px}.mini img{height:176px}}
 @media(prefers-reduced-motion:reduce){.passa-track{animation:none}}
 
-/* ===== PASSADA v6 — só estilos: scroll horizontal automático, sem fundos iguais ===== */
-.estilos{display:block;width:100vw;margin:30px 0 0 calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.estilos-track{display:flex;gap:26px;width:max-content;padding:4px 22px 10px;animation:estilosPassa 42s linear infinite;will-change:transform}
+/* ===== PASSADA v7 — só estilos: scroll horizontal automático compacto, sem fundos iguais ===== */
+.estilos{display:block;width:100vw;margin:26px 0 0 calc(50% - 50vw);overflow:hidden}
+.estilos-track{display:flex;gap:18px;width:max-content;padding:2px 20px 8px;animation:estilosPassa 38s linear infinite;will-change:transform}
 .estilos:hover .estilos-track,.estilos:active .estilos-track{animation-play-state:paused}
-@keyframes estilosPassa{to{transform:translateX(calc(-50% - 13px))}}
-.estilos .tex{flex:0 0 min(74vw,310px);background:transparent!important;overflow:visible;box-shadow:none!important}
+@keyframes estilosPassa{to{transform:translateX(calc(-50% - 9px))}}
+.estilos .tex{flex:0 0 min(62vw,238px);background:transparent!important;overflow:visible;box-shadow:none!important}
 .estilos .tex:hover{transform:none}
-.estilos .tex img{width:100%;height:min(58vh,430px);padding:0;object-fit:contain;display:block}
-.estilos .tex:hover img{transform:translateY(-6px)}
-.estilos .tex div{padding:14px 6px 4px}
+.estilos .tex img{width:100%;height:min(74vw,285px);padding:0;object-fit:contain;display:block;background:#000}
+.estilos .tex:hover img{transform:none}
+.estilos .tex div{padding:12px 4px 2px}
 @media(prefers-reduced-motion:reduce){.estilos-track{animation:none}.estilos{overflow-x:auto}}

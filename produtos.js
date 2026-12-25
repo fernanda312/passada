@@ -1,5 +1,5 @@
 function fmt(v){return v.toLocaleString('pt-MZ').replace(/,/g,'.')+' MT';}
-const U=window.IMG;
+const U=window.IMG||{};
 function P(id,nome,cat,preco,img,img2,cor,desc){return{id,nome,cat,preco,img,img2,cor,desc,specs:['Couro integral curtido vegetal','Construção Goodyear welted, ressolável','Sola de borracha aderente','Forro em couro respirável','Tamanhos EU 40 a 46','Feito à mão, par a par']};}
 const PRODUTOS=[
 P('serra','Bota Serra Impermeável','botas',28999,U.aspen,U.conG,'Castanho escuro impermeável','Bota derby de cano alto com pala em V e costura apron. Couro impermeável para chuva e estrada, sem perder a linha clássica.'),

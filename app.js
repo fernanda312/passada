@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded',function(){
  addEventListener('scroll',()=>{if(hdr)hdr.classList.toggle('solid',scrollY>40);},{passive:true});
  document.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>{let r=document.getElementById(b.dataset.rail);r.scrollBy({left:(+b.dataset.dir)*Math.min(640,r.clientWidth*.85),behavior:'smooth'});});
 });
-function cardHTML(p){return '<article class="card rv in"><a class="cardimg" href="produto.html?id='+p.id+'"><img src="'+p.img+'" alt="'+p.nome+'"></a><div class="cardinfo"><h3>'+p.nome+'</h3><p>'+p.cor+'</p><div class="cardrow"><b>'+fmt(p.preco)+'</b><button class="btn small" onclick="adicionar(\''+p.id+'\')">Adicionar</button></div></div></article>';}
+function cardHTML(p){return '<article class="card rv in"><a class="cardimg" href="produto.html?id='+p.id+'"><img src="'+p.img+'" alt="'+p.nome+'"></a><div class="cardinfo"><h3>'+p.nome+'</h3><p>'+p.cor+'</p><div class="cardrow"><b>'+fmt(p.preco)+'</b><a class="btn small" href="produto.html?id='+p.id+'">Ver e encomendar</a></div></div></article>';}
 
 document.addEventListener('DOMContentLoaded',function(){
  var b=document.getElementById('burger'),m=document.getElementById('menu');
- if(b&&m){b.onclick=function(){m.classList.add('open')};m.querySelector('.fechar').onclick=function(){m.classList.remove('open')};m.querySelectorAll('a').forEach(function(a){a.onclick=function(){m.classList.remove('open')}});addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('open')});}
+ if(b&&m){b.onclick=function(){m.classList.add('open')};m.querySelector('.fechar').onclick=function(){m.classList.remove('open')};m.querySelectorAll('a').forEach(function(a){a.onclick=function(){m.classList.remove('open')}});addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
  var slides=document.querySelectorAll('.hero .slide'),i=0;
  if(slides.length>1)setInterval(function(){slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');},4200);
  document.querySelectorAll('.rail').forEach(function(r){

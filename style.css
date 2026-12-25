@@ -179,3 +179,43 @@ header{z-index:50}
 .hero-img{inset:auto;left:0;right:0;top:50%;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;animation:heroFloat2 10s ease-in-out infinite}
 @keyframes heroFloat2{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 7px))}}
 .hero-bg{inset:0;width:100%;height:100%;transform:scale(1.16)}
+
+/* ===== PASSADA v4 — fundo preto, escritas 100%, cards a passar, vídeos ===== */
+:root{--ink:#fff;--brown:#111;--cream:#fff;--paper:#000}
+html,body{background:#000!important;color:#fff!important}
+section,.escura,.manifesto,footer,.faixa{background:#000!important;color:#fff!important}
+header{color:#fff}header.solid,header.pagina{background:rgba(0,0,0,.96)!important;color:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.14)}
+.sub,.escura .sub,.cardinfo p,.tex p,.guia p,footer,.menu-foot,#newsMsg{color:#fff!important}
+.eyebrow{color:#fff!important}
+h1,h2,h3,p,b,span,a,label,.preco,.specs li,.line{color:#fff}
+.logo i,.manifesto i{color:var(--gold)}
+.cardimg,.tex,.foto,.thumbs button{background:#0d0d0d!important}
+.guia{background:#0d0d0d!important;border:1px solid rgba(255,255,255,.14)}
+.guia:hover{background:#161616!important}
+.btn{background:#fff!important;color:#000!important}.btn:hover{background:var(--gold)!important;color:#000!important}
+.btn.ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.55)}
+.filtros button{color:#fff;border-color:rgba(255,255,255,.45)}
+.filtros button.on{background:#fff!important;color:#000!important;border-color:#fff}
+input,select,textarea{background:#0d0d0d!important;color:#fff!important;border-color:rgba(255,255,255,.35)}
+input::placeholder{color:#fff;opacity:.85}
+.line,.specs li{border-color:rgba(255,255,255,.16)!important}
+.qty{border-color:rgba(255,255,255,.45)}.qty button{color:#fff}
+.menu{background:#000!important}
+.hero{background:#000!important}
+.duo img{background:#0d0d0d}
+.duo video{width:100%;height:480px;object-fit:cover;display:block;background:#000}
+.passa-sec{padding:56px 0 6px;overflow:hidden}
+.passa{overflow:hidden;margin-top:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.passa-track{display:flex;gap:18px;width:max-content;padding:6px 0 18px;animation:passa 46s linear infinite}
+.passa:hover .passa-track,.passa:active .passa-track{animation-play-state:paused}
+@keyframes passa{to{transform:translateX(calc(-50% - 9px))}}
+.mini{flex:0 0 210px;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);padding:14px;text-align:center;transition:transform .4s}
+.mini:hover{transform:translateY(-6px)}
+.mini img{width:100%;height:210px;object-fit:contain}
+.mini span{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;margin-top:10px;line-height:1.15}
+.mini b{display:block;margin-top:6px;font-size:14px;letter-spacing:.05em}
+.video-band{position:relative;padding:0;overflow:hidden;background:#000}
+.video-band video{width:100%;height:82svh;min-height:480px;object-fit:cover;display:block;opacity:.92}
+.video-cap{position:absolute;left:22px;right:22px;bottom:34px;max-width:560px;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+@media(max-width:760px){.duo video{height:420px}.mini{flex-basis:176px}.mini img{height:176px}}
+@media(prefers-reduced-motion:reduce){.passa-track{animation:none}}

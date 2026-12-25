@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — PASSADA</title><meta name="description" content="PASSADA — sapatos e botas de homem em couro, feitos à mão. Preços em MT."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23241a12%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23b08d57%22 font-family=%22Georgia%22>P</text></svg>"><link rel="stylesheet" href="style.css?v=passada1"></head><body><header class="pagina"><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="logo"><a href="index.html">PASSADA<i>.</i></a></div><div class="hspace"></div></header>
+<nav class="menu" id="menu"><button class="fechar" aria-label="Fechar">✕</button><small>PASSADA · COURO & OFÍCIO</small>
+<a href="index.html#loja">Loja</a><a href="index.html#estilos">Estilos</a><a href="index.html#oficina">A oficina</a><a href="conta.html" id="loginBtn">Entrar</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda<span id="encCount"></span></a></nav>
+<main class="pagina"><div class="wrap"><div class="prod">
+<div><div class="foto"><img id="foto" alt="Sapato PASSADA"></div>
+<div class="thumbs"><button id="t1" class="on"><img id="th1" alt=""></button><button id="t2"><img id="th2" alt=""></button></div></div>
+<div><span class="eyebrow" id="cat"></span><h1 id="nome"></h1><p class="sub" id="cor"></p>
+<p class="preco" id="preco"></p><p id="desc"></p><ul class="specs" id="specs"></ul>
+<label>Tamanho (EU)</label><select id="comp"><option>40</option><option>41</option><option selected>42</option><option>43</option><option>44</option><option>45</option><option>46</option></select>
+<label>Cor</label><select id="corSel"><option>Como na foto</option><option>Preto</option><option>Castanho escuro</option><option>Camurça taupe</option></select>
+<div style="margin-top:24px;display:flex;align-items:center;flex-wrap:wrap;gap:6px"><span class="qty"><button id="menos">−</button><b id="qtd">1</b><button id="mais">+</button></span>
+<button class="btn" id="add">Adicionar à encomenda</button></div>
+<p class="sub" style="margin-top:18px;font-size:13px">Entrega em todo o país em 2 a 5 dias úteis. Pagamento por M-Pesa e e-Mola ao confirmar a encomenda. Troca de tamanho em 7 dias se o par estiver intacto e sem uso fora de casa.</p>
+</div></div>
+<h2 style="margin-top:64px">Também vais gostar</h2><div class="grid" id="rel"></div>
+</div></main><footer><div class="logo">PASSADA<i>.</i></div><p>Sapatos de homem em couro, feitos à mão<br>Entrega em todo o país · Pagamento M-Pesa e e-Mola</p><div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div><p>© 2026 PASSADA. Todos os direitos reservados.</p></footer><script src="img-1.js?v=passada1"></script><script src="img-2.js?v=passada1"></script><script src="produtos.js?v=passada1"></script><script src="supabase.js?v=passada1"></script><script src="app.js?v=passada1"></script><script>
+var id=new URLSearchParams(location.search).get('id');
+var p=PRODUTOS.find(x=>x.id===id);if(!p){document.querySelector('main .wrap').innerHTML='<h1>Peça não encontrada</h1><p class="sub">Este modelo já não está na loja.</p><p style="margin-top:20px"><a class="btn" href="index.html#loja">Ver a loja</a></p>';}else{
+document.title=p.nome+' — PASSADA';
+nome.textContent=p.nome;cor.textContent=p.cor;preco.textContent=fmt(p.preco);desc.textContent=p.desc;
+cat.textContent={botas:'Botas',oxford:'Oxfords',derby:'Derbys',mocassins:'Mocassins'}[p.cat]||p.cat;
+specs.innerHTML=p.specs.map(s=>'<li>'+s+'</li>').join('');
+foto.src=p.img;th1.src=p.img;th2.src=(p.img2||p.img);
+t1.onclick=function(){foto.src=p.img;t1.classList.add('on');t2.classList.remove('on')};
+t2.onclick=function(){foto.src=(p.img2||p.img);t2.classList.add('on');t1.classList.remove('on')};
+var q=1;mais.onclick=function(){q++;qtd.textContent=q};menos.onclick=function(){if(q>1)q--;qtd.textContent=q};
+add.onclick=function(){for(var i=0;i<q;i++)adicionar(p.id,comp.value,corSel.value);};
+rel.innerHTML=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(cardHTML).join('');}
+</script></body></html>
